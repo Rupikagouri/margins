@@ -13,3 +13,6 @@ create policy "Users manage their own data"
   on public.user_data for all
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
+
+-- Explicit grant so this works even when "Grant API access to new tables automatically" is off.
+grant select, insert, update, delete on public.user_data to authenticated;
